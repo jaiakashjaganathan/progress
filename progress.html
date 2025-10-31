@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Episode & Season Reminders</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .reminder-container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .episode {
+      background: #f9f9f9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .episode h4 {
+      margin: 0 0 5px;
+    }
+
+    .episode p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .alert {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #ffcc00;
+      color: #333;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+
+    .alert.soon {
+      background: #ff6b6b;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="reminder-container">
+    <h2>Upcoming Episodes & Watch Times</h2>
+
+    <div id="episodeList"></div>
+  </div>
+
+  <script>
+    const episodes = [
+      { title: "Episode 5: The Twist", season: 1, date: "2025-11-01", time: "20:00" },
+      { title: "Episode 6: The Reveal", season: 1, date: "2025-11-03", time: "20:00" },
+      { title: "Episode 7: The Fallout", season: 1, date: "2025-11-05", time: "20:00" }
+    ];
+
+    const now = new Date();
+    const episodeList = document.getElementById('episodeList');
+
+    episodes.forEach(ep => {
+      const epDate = new Date(`${ep.date}T${ep.time}`);
+      const timeDiff = epDate - now;
+      const hoursLeft = Math.floor(timeDiff / (1000 * 60 * 60));
+
+      const div = document.createElement('div');
+      div.className = 'episode';
+      div.innerHTML = `
+        <h4>${ep.title}</h4>
+        <p><strong>Season:</strong> ${ep.season}</p>
+        <p><strong>Watch Time:</strong> ${ep.date} at ${ep.time}</p>
+      `;
+
+      if (hoursLeft <= 24 && hoursLeft > 0) {
+        const alert = document.createElement('div');
+        alert.className = 'alert soon';
+        alert.textContent = 'Starts Soon!';
+        div.appendChild(alert);
+      } else if (hoursLeft > 24) {
+        const alert = document.createElement('div');
+        alert.className = 'alert';
+        alert.textContent = `In ${hoursLeft} hrs`;
+        div.appendChild(alert);
+      }
+
+      episodeList.appendChild(div);
+    });
+  </script>
+</body>
+</html>
